@@ -236,6 +236,52 @@ export const projects: Project[] = [
 		stack: ['Astro', 'Tailwind CSS', 'SEO'],
 	},
 	{
+		slug: 'catamaran-sagitario',
+		name: 'Sagitario',
+		href: 'https://catamaransagitario.com/es/',
+		image: '/assets/projects/catamaran-sagitario.webp',
+		year: '2026',
+		type: { en: 'Website · Design & build', es: 'Sitio web · Diseño y desarrollo' },
+		role: { en: 'Design and development', es: 'Diseño y desarrollo' },
+		tagline: {
+			en: 'Bilingual website for a private catamaran charter in Cancún, built to sell tours.',
+			es: 'Sitio bilingüe para un catamarán privado en Cancún, pensado para vender tours.',
+		},
+		summary: {
+			en: 'Catamarán Sagitario runs private tours on a 36-foot catamaran around Cancún and Isla Mujeres. I designed and built a bilingual site that presents each tour, shows proof from past guests and takes visitors straight to booking.',
+			es: 'Catamarán Sagitario ofrece tours privados en un catamarán de 36 pies por Cancún e Isla Mujeres. Diseñé y desarrollé un sitio bilingüe que presenta cada tour, muestra la opinión de quienes ya navegaron y lleva al visitante directo a reservar.',
+		},
+		problem: {
+			en: 'Most guests are tourists who find the boat from their phone, often in English, days or hours before the trip. They need to compare tours, trust the crew and book without friction.',
+			es: 'La mayoría de los clientes son turistas que encuentran el barco desde el celular, muchas veces en inglés, días u horas antes del paseo. Necesitan comparar tours, confiar en la tripulación y reservar sin fricción.',
+		},
+		built: [
+			{
+				en: 'Tour pages for the all-inclusive, sunset and basic cruises, each with what is included and a clear call to book.',
+				es: 'Páginas para los tours todo incluido, atardecer y crucero básico, cada una con lo que incluye y un llamado claro a reservar.',
+			},
+			{
+				en: 'Online booking through FareHarbor, plus an availability form for questions by WhatsApp or email.',
+				es: 'Reservas online con FareHarbor, más un formulario de disponibilidad para consultas por WhatsApp o email.',
+			},
+			{
+				en: 'Social proof up front: Tripadvisor rating, guest reviews, years of experience and trips completed.',
+				es: 'Prueba social desde el inicio: calificación de Tripadvisor, reseñas, años de experiencia y viajes realizados.',
+			},
+		],
+		decisions: [
+			{
+				en: 'English and Spanish from day one, with English as the default, because most guests are international tourists.',
+				es: 'Inglés y español desde el primer día, con inglés por defecto, porque la mayoría de los clientes son turistas internacionales.',
+			},
+			{
+				en: 'A static Astro site with a video-led hero. The sea sells the trip, and static pages keep it fast on mobile data.',
+				es: 'Un sitio estático en Astro con un hero en video. El mar vende el paseo, y las páginas estáticas lo mantienen rápido con datos móviles.',
+			},
+		],
+		stack: ['Astro', 'Tailwind CSS', 'FareHarbor', 'SEO'],
+	},
+	{
 		slug: 'pilar-zambrano',
 		name: 'Pilar Zambrano',
 		href: 'https://pzb-app.vercel.app/',
