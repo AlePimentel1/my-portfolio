@@ -88,6 +88,10 @@ export const cvExperience: CvRole[] = [
 				en: 'Pooldior (pooldior.uy): designed and built the website of a fiberglass pool maker in Astro, with a model catalog and quotes through WhatsApp.',
 				es: 'Pooldior (pooldior.uy): diseñé y desarrollé en Astro el sitio de un fabricante de piscinas, con catálogo de modelos y cotización por WhatsApp.',
 			},
+			{
+				en: 'Landing pages for two professionals in Mexico, a coach in Mexico City (Next.js) and a clinical psychologist in Cancún (Astro), designed to turn visits into first sessions.',
+				es: 'Landings para dos profesionales en México, una coach en Ciudad de México (Next.js) y una psicóloga clínica en Cancún (Astro), pensadas para convertir visitas en primeras sesiones.',
+			},
 		],
 	},
 	{

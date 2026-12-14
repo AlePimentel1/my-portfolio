@@ -236,6 +236,102 @@ export const projects: Project[] = [
 		stack: ['Astro', 'Tailwind CSS', 'SEO'],
 	},
 	{
+		slug: 'pilar-zambrano',
+		name: 'Pilar Zambrano',
+		href: 'https://pzb-app.vercel.app/',
+		image: '/assets/projects/pilar-zambrano.webp',
+		year: '2026 —',
+		type: { en: 'Landing page · Design & build', es: 'Landing page · Diseño y desarrollo' },
+		role: { en: 'Design and development', es: 'Diseño y desarrollo' },
+		tagline: {
+			en: 'Landing page for an identity and decision coach in Mexico City, built around a first conversation.',
+			es: 'Landing para una coach de identidad y decisiones en Ciudad de México, pensada alrededor de una primera conversación.',
+		},
+		summary: {
+			en: 'Pilar Zambrano B. is a coach in identity, image and decisions based in Mexico City. She runs a six-month 1:1 program, corporate experiences through Zere Studio and a community of more than 275 women. I designed and built a site that brings the three together and leads every visitor to a 30-minute diagnostic session.',
+			es: 'Pilar Zambrano B. es coach de identidad, imagen y decisiones en Ciudad de México. Tiene un programa 1:1 de seis meses, experiencias para empresas con Zere Studio y una comunidad de más de 275 mujeres. Diseñé y desarrollé un sitio que reúne las tres cosas y lleva a cada visitante a una sesión diagnóstico de 30 minutos.',
+		},
+		problem: {
+			en: 'Coaching is a high-trust purchase and Pilar offers more than one thing: a personal program, experiences for companies and a community with its own events. The site had to build that trust and still give each kind of visitor one clear next step.',
+			es: 'El coaching es una compra de mucha confianza y Pilar ofrece más de una cosa: un programa personal, experiencias para empresas y una comunidad con sus propios eventos. El sitio tenía que generar esa confianza y aun así darle a cada tipo de visitante un próximo paso claro.',
+		},
+		built: [
+			{
+				en: 'Three paths from the home page: for you, for your company and for your network, each leading to its own page.',
+				es: 'Tres caminos desde la home: para ti, para tu empresa y para tu red, cada uno con su propia página.',
+			},
+			{
+				en: 'The program explained in three phases (discover, edit, integrate), with the outcomes after six months and client testimonials.',
+				es: 'El programa explicado en tres fases (descubrir, editar, integrar), con los resultados a los seis meses y testimonios de clientas.',
+			},
+			{
+				en: 'Credentials, an "About Pilar" section, the community directory and a calendar of upcoming events.',
+				es: 'Certificaciones, una sección "Sobre Pilar", el directorio de la comunidad y un calendario de próximos eventos.',
+			},
+		],
+		decisions: [
+			{
+				en: 'WhatsApp with a prefilled message as the single conversion channel, including event inquiries. In Mexico that is how clients already reach a coach, and a short conversation asks less of them than a booking form.',
+				es: 'WhatsApp con mensaje precargado como único canal de conversión, también para consultar por eventos. En México es como los clientes ya contactan a una coach, y una conversación corta les pide menos que un formulario de reserva.',
+			},
+			{
+				en: 'A low-commitment first step. Every call to action offers a 30-minute diagnostic conversation instead of the full program, so a hesitant visitor still has something easy to say yes to.',
+				es: 'Un primer paso de bajo compromiso. Cada llamado a la acción ofrece una conversación diagnóstico de 30 minutos en lugar del programa completo, así una visitante con dudas igual tiene algo fácil a lo que decir que sí.',
+			},
+		],
+		stack: ['Next.js', 'TypeScript', 'Vercel'],
+	},
+	{
+		slug: 'claudia-brito',
+		name: 'Claudia Brito',
+		href: 'https://charming-pothos-9c407c.netlify.app/',
+		image: '/assets/projects/claudia-brito.webp',
+		year: '2026 —',
+		type: { en: 'Landing page · Design & build', es: 'Landing page · Diseño y desarrollo' },
+		role: { en: 'Design and development', es: 'Diseño y desarrollo' },
+		tagline: {
+			en: 'Landing page for a clinical psychologist in Cancún that makes the first session feel easy to ask for.',
+			es: 'Landing para una psicóloga clínica en Cancún que hace que pedir la primera sesión se sienta fácil.',
+		},
+		summary: {
+			en: 'Claudia Brito Ballek is a clinical psychologist in Cancún who works with adolescents, adults, couples and parents, in person or by video call. I designed and built a warm, plain-spoken site that explains how she works and turns visits into first-session requests.',
+			es: 'Claudia Brito Ballek es psicóloga clínica en Cancún y acompaña a adolescentes, adultos, parejas y padres, en consultorio o por videollamada. Diseñé y desarrollé un sitio cálido y claro que explica cómo trabaja y convierte visitas en pedidos de primera sesión.',
+		},
+		problem: {
+			en: 'Asking for therapy for the first time is hard. People arrive unsure whether what they feel is reason enough, what a first session looks like and whether this is the right person. The site had to answer that before asking for anything.',
+			es: 'Pedir terapia por primera vez cuesta. La gente llega sin saber si lo que siente alcanza como motivo, cómo es una primera sesión y si esta es la persona indicada. El sitio tenía que responder eso antes de pedir nada.',
+		},
+		built: [
+			{
+				en: 'Relatable scenarios ("does any of this sound familiar?") and a first-session section that answers the usual questions up front.',
+				es: 'Situaciones con las que identificarse ("¿algo de esto te suena?") y una sección sobre la primera sesión que responde de entrada las dudas habituales.',
+			},
+			{
+				en: 'Her approach in three steps, six services each with its own call to action, her background, talks and patient testimonials.',
+				es: 'Su enfoque en tres pasos, seis servicios cada uno con su llamado a la acción, su formación, charlas y testimonios de pacientes.',
+			},
+			{
+				en: 'A contact form with the service preselected, plus booking through Doctoralia, and a crisis notice that points to emergency lines.',
+				es: 'Formulario de contacto con el servicio preseleccionado, más reserva por Doctoralia, y un aviso de crisis que deriva a las líneas de emergencia.',
+			},
+		],
+		decisions: [
+			{
+				en: 'Trust signals where the doubt appears: her professional license number in the hero and her Doctoralia reviews next to it, so credibility does not depend on scrolling.',
+				es: 'Señales de confianza donde aparece la duda: su cédula profesional en el hero y sus opiniones de Doctoralia al lado, así la credibilidad no depende de hacer scroll.',
+			},
+			{
+				en: 'Two ways to start: a short form for people who want a personal reply about schedule and cost, and Doctoralia for those who prefer to pick a slot themselves.',
+				es: 'Dos formas de empezar: un formulario corto para quien quiere una respuesta personal sobre horario y costo, y Doctoralia para quien prefiere elegir un turno por su cuenta.',
+			},
+			{
+				en: 'A static Astro site. It loads fast on a phone and search engines read the full content, which matters for a local practice found through search.',
+				es: 'Un sitio estático en Astro. Carga rápido en el celular y los buscadores leen todo el contenido, algo clave para un consultorio local que se encuentra buscando en Google.',
+			},
+		],
+		stack: ['Astro', 'Netlify', 'SEO'],
+	},
+	{
 		slug: 'cameltrace',
 		name: 'Cameltrace',
 		href: 'https://cameltrace.app/',
