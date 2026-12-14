@@ -10,12 +10,16 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 // Desktop collage: where each project's frame floats and how fast it drifts on scroll.
 const collage = [
-	{ pos: 'left-0 top-6 w-[34%] z-10', speed: 0.06, tilt: -2 },
-	{ pos: 'left-[8%] bottom-0 w-[22%]', speed: 0.2, tilt: 1 },
-	{ pos: 'right-[4%] top-0 w-[32%]', speed: 0.1, tilt: 2 },
-	{ pos: 'left-[30%] top-[38%] w-[30%] z-20', speed: 0.16, tilt: 1.5 },
-	{ pos: 'right-0 bottom-[6%] w-[24%] z-10', speed: 0.12, tilt: -1.5 },
+	{ pos: 'left-0 top-0 w-[30%] z-10', speed: 0.06, tilt: -2 },
+	{ pos: 'left-[34%] top-[3%] w-[22%]', speed: 0.18, tilt: 1 },
+	{ pos: 'right-[2%] top-0 w-[30%]', speed: 0.1, tilt: 2 },
+	{ pos: 'left-[5%] top-[44%] w-[24%] z-20', speed: 0.14, tilt: 1.5 },
+	{ pos: 'left-[35%] top-[33%] w-[28%] z-30', speed: 0.08, tilt: -1 },
+	{ pos: 'right-0 top-[47%] w-[26%] z-10', speed: 0.12, tilt: -1.5 },
+	{ pos: 'left-[24%] bottom-0 w-[20%] z-10', speed: 0.2, tilt: 1 },
 ];
+// Only as many frames as there are slots: an extra project without a slot would render at full image width.
+const collageProjects = projects.slice(0, collage.length);
 ---
 
 <section id="work" class="scroll-mt-20 px-5 py-24 md:px-10 md:py-32" aria-labelledby="work-title">
@@ -25,14 +29,14 @@ const collage = [
 			<p class="max-w-md text-fog-200 md:col-span-5 md:justify-self-end" data-reveal style="--d:120ms">{t('work.intro')}</p>
 		</div>
 
-		<div class="relative mt-28 hidden h-[34rem] md:block" aria-hidden="true">
+		<div class="relative mt-28 hidden h-[40rem] md:block" aria-hidden="true">
 			{
-				projects.map((p, i) => (
+				collageProjects.map((p, i) => (
 					<a
 						href={localizePath(lang, `/work/${p.slug}/`)}
 						tabindex="-1"
-						class:list={['collage-item frame absolute block', collage[i]?.pos]}
-						style={`--speed:${collage[i]?.speed ?? 0.1}; --tilt:${collage[i]?.tilt ?? 0}deg`}
+						class:list={['collage-item frame absolute block', collage[i].pos]}
+						style={`--speed:${collage[i].speed}; --tilt:${collage[i].tilt}deg`}
 						data-drift
 						data-reveal
 					>
