@@ -1,0 +1,49 @@
+---
+import Icon from '../Icon.astro';
+import { type Lang, useTranslations } from '../../i18n/ui';
+import { person } from '../../data/site';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="contact" class="scroll-mt-20 px-5 pb-10 pt-28 md:px-10 md:pt-40" aria-labelledby="contact-title">
+	<div class="mx-auto max-w-[90rem]">
+		<h2 id="contact-title" class="display text-[clamp(3rem,9vw,8.5rem)] text-fog-50" data-reveal>
+			{t('contact.title.pre')} <span class="em">{t('contact.title.em')}</span>
+		</h2>
+		<div class="mt-12 grid gap-10 md:grid-cols-12 md:items-end">
+			<p class="max-w-md text-[1.05rem] leading-relaxed text-fog-200 md:col-span-5" data-reveal>{t('contact.body')}</p>
+			<div class="flex flex-col gap-5 md:col-span-7 md:items-end" data-reveal style="--d:120ms">
+				<div class="flex flex-wrap items-center gap-3">
+					<a
+						href={`mailto:${person.email}`}
+						class="font-display text-[clamp(1.35rem,3vw,2.4rem)] font-medium tracking-[-0.025em] text-fog-50 underline decoration-ink-700 decoration-2 underline-offset-[0.2em] transition-colors hover:text-signal-300 hover:decoration-signal-400"
+					>
+						{person.email}
+					</a>
+					<button
+						type="button"
+						class="btn-ghost !p-3"
+						data-copy={person.email}
+						data-copied-label={t('contact.copied')}
+						aria-label={t('contact.copy')}
+						title={t('contact.copy')}
+					>
+						<span data-copy-icon><Icon name="copy" size={18} /></span>
+						<span data-copy-done class="hidden text-signal-300"><Icon name="check" size={18} /></span>
+					</button>
+					<span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+				</div>
+				<div class="flex flex-wrap gap-3">
+					<a href={person.cv[lang]} download={`Alessandro-Pimentel-CV-${lang}.pdf`} class="btn-primary">{t('nav.cv')} <Icon name="download" size={16} /></a>
+					<a href={person.linkedin} target="_blank" rel="noopener" class="btn-ghost">LinkedIn <Icon name="arrow-up-right" size={16} /></a>
+					<a href={person.github} target="_blank" rel="noopener" class="btn-ghost">GitHub <Icon name="arrow-up-right" size={16} /></a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

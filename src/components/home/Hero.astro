@@ -1,0 +1,71 @@
+---
+import Icon from '../Icon.astro';
+import SplitText from '../SplitText.astro';
+import { type Lang, useTranslations } from '../../i18n/ui';
+import { person } from '../../data/site';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const first = 'Alessandro';
+const last = 'Pimentel';
+---
+
+<section class="relative flex min-h-[100svh] flex-col justify-end px-5 pb-10 pt-28 md:px-10 md:pb-14" aria-labelledby="hero-name">
+	<div class="relative mx-auto flex w-full max-w-[90rem] flex-col lg:block">
+		<div
+			class="portrait relative order-last mt-8 aspect-[4/5] w-full max-w-[16rem] lg:absolute lg:mt-0 lg:bottom-[5.5rem] lg:right-0 lg:mb-0 lg:w-[24vw] lg:max-w-[22rem]"
+			data-reveal
+			style="--d:450ms"
+		>
+			<img
+				src={person.photo}
+				alt={t('hero.portraitAlt')}
+				width="900"
+				height="1125"
+				class="h-full w-full object-cover object-[50%_18%]"
+				fetchpriority="high"
+			/>
+			<div class="absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 p-4">
+				<span class="relative flex h-2 w-2" aria-hidden="true">
+					<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal-400 opacity-60"></span>
+					<span class="relative inline-flex h-2 w-2 rounded-full bg-signal-400"></span>
+				</span>
+				<span class="text-sm text-fog-50">{t('hero.nowRole')}</span>
+			</div>
+		</div>
+
+		<h1 id="hero-name" class="display pointer-events-none relative z-10 text-fog-50" aria-label={person.name}>
+			<span class="block text-[clamp(3.25rem,16.5vw,7rem)] lg:text-[13.6vw] 2xl:text-[12.4rem]" aria-hidden="true">
+				<SplitText text={first} />
+			</span>
+			<span class="block text-[clamp(3.25rem,16.5vw,7rem)] text-fog-400 lg:text-[13.6vw] 2xl:text-[12.4rem]" aria-hidden="true">
+				<SplitText text={last} offset={first.length} />
+			</span>
+		</h1>
+		<p class="relative z-10 mt-6 font-display text-[clamp(1.6rem,3.4vw,2.9rem)] font-medium leading-[1.05] tracking-[-0.025em] text-fog-50" data-reveal style="--d:700ms">
+			{t('hero.tagline.pre')} <span class="em">{t('hero.tagline.em')}</span>
+			{t('hero.tagline.post')}
+		</p>
+	</div>
+
+	<div class="mx-auto mt-10 grid w-full max-w-[90rem] gap-8 border-t border-ink-700 pt-6 md:grid-cols-12 md:items-center" data-reveal style="--d:900ms">
+		<p class="max-w-[38rem] text-[1.05rem] leading-relaxed text-fog-200 md:col-span-6">{t('hero.intro')}</p>
+		<dl class="md:col-span-2">
+			<dt class="meta">{t('hero.based')}</dt>
+			<dd class="mt-1 text-sm text-fog-50">{t('hero.location')}</dd>
+		</dl>
+		<div class="flex flex-wrap gap-3 md:col-span-4 md:justify-end">
+			<a href={person.cv[lang]} download={`Alessandro-Pimentel-CV-${lang}.pdf`} class="btn-primary">{t('nav.cv')} <Icon name="download" size={16} /></a>
+			<a href="#work" class="btn-ghost">{t('hero.seeWork')} <Icon name="arrow-right" size={16} /></a>
+			<a href={person.linkedin} target="_blank" rel="noopener" class="btn-ghost !px-3.5" aria-label="LinkedIn">
+				<Icon name="linkedin" size={18} />
+			</a>
+			<a href={person.github} target="_blank" rel="noopener" class="btn-ghost !px-3.5" aria-label="GitHub">
+				<Icon name="github" size={18} />
+			</a>
+		</div>
+	</div>
+</section>

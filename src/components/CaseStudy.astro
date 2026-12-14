@@ -1,0 +1,152 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from './Icon.astro';
+import SplitText from './SplitText.astro';
+import { type Lang, useTranslations, localizePath } from '../i18n/ui';
+import { projects, type Project } from '../data/projects';
+import { person } from '../data/site';
+
+interface Props {
+	lang: Lang;
+	project: Project;
+}
+const { lang, project: p } = Astro.props;
+const t = useTranslations(lang);
+const index = projects.findIndex((x) => x.slug === p.slug);
+const next = projects[(index + 1) % projects.length];
+const home = localizePath(lang, '/');
+const host = new URL(p.href).host;
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const schema = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'CreativeWork',
+		name: p.name,
+		description: p.summary[lang],
+		url: new URL(Astro.url.pathname, site).href,
+		image: new URL(p.image, site).href,
+		inLanguage: lang,
+		creator: { '@id': `${site.href}#person` },
+		sameAs: p.href,
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: person.name, item: new URL(home, site).href },
+			{ '@type': 'ListItem', position: 2, name: p.name, item: new URL(Astro.url.pathname, site).href },
+		],
+	},
+];
+---
+
+<Layout title={`${p.name} · ${person.name}`} description={p.summary[lang]} type="article" schema={schema}>
+	<article class="px-5 pb-10 pt-32 md:px-10 md:pt-40">
+		<div class="mx-auto max-w-[90rem]">
+			<a href={`${home}#work`} class="btn-ghost !px-4 !py-2" data-reveal>
+				<Icon name="arrow-left" size={16} />
+				{t('case.back')}
+			</a>
+
+			<header class="mt-12 grid gap-8 md:grid-cols-12 md:items-end">
+				<h1 class="display text-[clamp(3rem,11vw,9rem)] text-fog-50 md:col-span-8">
+					<SplitText text={p.name} />
+				</h1>
+				<p class="font-display text-[clamp(1.3rem,2.2vw,1.85rem)] font-medium leading-[1.15] tracking-[-0.02em] text-fog-50 md:col-span-4" data-reveal style="--d:400ms">
+					{p.tagline[lang]}
+				</p>
+			</header>
+
+			<dl class="mt-12 grid grid-cols-2 gap-6 border-y border-ink-700 py-6 md:grid-cols-4" data-reveal style="--d:550ms">
+				<div>
+					<dt class="meta">{t('case.role')}</dt>
+					<dd class="mt-2 text-fog-50">{p.role[lang]}</dd>
+				</div>
+				<div>
+					<dt class="meta">{t('case.period')}</dt>
+					<dd class="mt-2 font-mono text-sm text-fog-50">{p.year}</dd>
+				</div>
+				<div>
+					<dt class="meta">{t('case.type')}</dt>
+					<dd class="mt-2 text-fog-50">{p.type[lang]}</dd>
+				</div>
+				<div>
+					<dt class="meta">{t('work.live')}</dt>
+					<dd class="mt-2">
+						<a href={p.href} target="_blank" rel="noopener" class="link inline-flex items-center gap-1.5">
+							{host}
+							<Icon name="arrow-up-right" size={14} />
+						</a>
+					</dd>
+				</div>
+			</dl>
+
+			<figure class="frame mt-14" data-reveal style="--d:650ms">
+				<div class="flex items-center gap-2 border-b border-ink-700 px-4 py-3" aria-hidden="true">
+					<span class="h-2.5 w-2.5 rounded-full bg-ink-700"></span>
+					<span class="h-2.5 w-2.5 rounded-full bg-ink-700"></span>
+					<span class="h-2.5 w-2.5 rounded-full bg-ink-700"></span>
+					<span class="ml-3 font-mono text-xs text-fog-500">{host}</span>
+				</div>
+				<img src={p.image} alt={`${p.name}: ${host}`} width="1440" height="720" class="block aspect-[2/1] w-full object-cover object-top" />
+			</figure>
+
+			<div class="mt-24 grid gap-x-8 gap-y-16 md:grid-cols-12">
+				<p class="font-display text-[clamp(1.5rem,2.6vw,2.2rem)] font-medium leading-[1.2] tracking-[-0.025em] text-fog-50 md:col-span-8" data-reveal>
+					{p.summary[lang]}
+				</p>
+
+				<section class="grid gap-6 md:col-span-12 md:grid-cols-12" aria-labelledby="problem">
+					<h2 id="problem" class="font-display text-[1.75rem] font-semibold leading-tight tracking-[-0.025em] text-fog-50 md:col-span-4" data-reveal>{t('case.problem')}</h2>
+					<p class="text-[1.05rem] leading-relaxed text-fog-200 md:col-span-7 md:col-start-6" data-reveal>{p.problem[lang]}</p>
+				</section>
+
+				<section class="grid gap-6 md:col-span-12 md:grid-cols-12" aria-labelledby="built">
+					<h2 id="built" class="font-display text-[1.75rem] font-semibold leading-tight tracking-[-0.025em] text-fog-50 md:col-span-4" data-reveal>{t('case.built')}</h2>
+					<ul class="md:col-span-7 md:col-start-6">
+						{
+							p.built.map((b, i) => (
+								<li class="border-t border-ink-700 py-5 text-[1.05rem] leading-relaxed text-fog-200 first:border-t-0 first:pt-0" data-reveal style={`--d:${i * 60}ms`}>
+									{b[lang]}
+								</li>
+							))
+						}
+					</ul>
+				</section>
+
+				<section class="grid gap-6 md:col-span-12 md:grid-cols-12" aria-labelledby="decisions">
+					<h2 id="decisions" class="font-display text-[1.75rem] font-semibold leading-tight tracking-[-0.025em] text-fog-50 md:col-span-4" data-reveal>{t('case.decisions')}</h2>
+					<ul class="md:col-span-7 md:col-start-6">
+						{
+							p.decisions.map((d, i) => (
+								<li class="border-t border-ink-700 py-5 text-[1.05rem] leading-relaxed text-fog-200 first:border-t-0 first:pt-0" data-reveal style={`--d:${i * 60}ms`}>
+									{d[lang]}
+								</li>
+							))
+						}
+					</ul>
+				</section>
+
+				<section class="grid gap-6 md:col-span-12 md:grid-cols-12" aria-labelledby="stack">
+					<h2 id="stack" class="font-display text-[1.75rem] font-semibold leading-tight tracking-[-0.025em] text-fog-50 md:col-span-4" data-reveal>{t('case.stack')}</h2>
+					<ul class="flex flex-wrap content-start gap-2 md:col-span-7 md:col-start-6" data-reveal>
+						{p.stack.map((s) => <li class="rounded-full px-3 py-1.5 font-mono text-xs text-fog-200 shadow-[inset_0_0_0_1px_rgba(242,244,243,0.14)]">{s}</li>)}
+					</ul>
+				</section>
+			</div>
+
+			<a
+				href={localizePath(lang, `/work/${next.slug}/`)}
+				class="work-row group mt-32 block border-y border-ink-700 py-12"
+				aria-label={`${t('case.next')}: ${next.name}`}
+				data-reveal
+			>
+				<span class="flex items-center justify-between gap-6">
+					<span class="work-name display text-[clamp(2.6rem,8vw,7rem)] text-fog-50">{next.name}</span>
+					<span class="work-arrow text-fog-400"><Icon name="arrow-right" size={44} /></span>
+				</span>
+			</a>
+		</div>
+	</article>
+</Layout>

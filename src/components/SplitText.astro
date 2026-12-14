@@ -1,0 +1,26 @@
+---
+// Splits text into per-letter spans for the blur-in entrance, keeping each word unbreakable.
+interface Props {
+	text: string;
+	/** Index offset so several lines can stagger as one sequence. */
+	offset?: number;
+}
+const { text, offset = 0 } = Astro.props;
+let i = offset;
+const words = text.split(' ').map((word) => [...word].map((c) => ({ c, i: i++ })));
+---
+
+{
+	words.map((letters, w) => (
+		<>
+			<span class="inline-block whitespace-nowrap">
+				{letters.map(({ c, i }) => (
+					<span class="split-char" style={`--i:${i}`}>
+						{c}
+					</span>
+				))}
+			</span>
+			{w < words.length - 1 && ' '}
+		</>
+	))
+}

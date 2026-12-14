@@ -1,0 +1,109 @@
+---
+import Icon from '../Icon.astro';
+import { type Lang, useTranslations } from '../../i18n/ui';
+import { experience, education, stack } from '../../data/experience';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const period = (start: string, end?: string | null) =>
+	end === undefined ? start : `${start} — ${end === null ? t('experience.present') : end}`;
+const marquee = stack.flatMap((g) => g.items);
+---
+
+<section id="experience" class="scroll-mt-20 px-5 py-24 md:px-10 md:py-32" aria-labelledby="exp-title">
+	<div class="mx-auto max-w-[90rem]">
+		<h2 id="exp-title" class="section-title" data-reveal>{t('experience.title')}</h2>
+
+		<ol class="mt-16 border-t border-ink-700">
+			{
+				experience.map((r, i) => (
+					<li class="grid gap-x-8 gap-y-3 border-b border-ink-700 py-8 md:grid-cols-12" data-reveal style={`--d:${i * 60}ms`}>
+						<p class="meta md:col-span-2 md:pt-1.5">
+							{period(r.start, r.end)}
+							{r.end === null && <span class="ml-2 inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-signal-400" aria-hidden="true" />}
+						</p>
+						<div class="md:col-span-4">
+							<h3 class="font-display text-2xl font-semibold tracking-[-0.025em] text-fog-50">
+								{r.href ? (
+									<a href={r.href} target="_blank" rel="noopener" class="group inline-flex items-center gap-2 hover:text-signal-300">
+										{r.company}
+										<Icon name="arrow-up-right" size={16} class="text-fog-500 transition-colors group-hover:text-signal-400" />
+									</a>
+								) : (
+									r.company
+								)}
+							</h3>
+							<p class="mt-1 text-fog-200">{r.title[lang]}</p>
+						</div>
+						<p class="leading-relaxed text-fog-400 md:col-span-4">{r.summary[lang]}</p>
+						<ul class="flex flex-wrap content-start gap-x-3 gap-y-1 md:col-span-2 md:justify-end">
+							{r.tags.map((tag) => <li class="font-mono text-xs text-fog-400">{tag}</li>)}
+						</ul>
+					</li>
+				))
+			}
+		</ol>
+
+		<div class="mt-24 grid gap-10 md:grid-cols-12">
+			<h3 class="display text-[clamp(2rem,4vw,3.25rem)] text-fog-50 md:col-span-4" data-reveal>
+				{lang === 'es' ? 'Formación' : 'Education'}
+			</h3>
+			<ul class="md:col-span-8">
+				{
+					education.map((e, i) => (
+						<li class="grid gap-2 border-t border-ink-700 py-6 md:grid-cols-8" data-reveal style={`--d:${i * 80}ms`}>
+							<div class="md:col-span-3">
+								<p class="font-display text-xl font-semibold tracking-[-0.02em] text-fog-50">{e.title[lang]}</p>
+								<p class="meta mt-1">
+									{e.school}
+									{e.period && ` · ${e.period}`}
+								</p>
+							</div>
+							<p class="leading-relaxed text-fog-400 md:col-span-5">{e.summary[lang]}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section id="stack" class="scroll-mt-20 py-20 md:py-28" aria-labelledby="stack-title">
+	<div class="mx-auto max-w-[90rem] px-5 md:px-10">
+		<div class="grid gap-6 md:grid-cols-12 md:items-end">
+			<h2 id="stack-title" class="section-title md:col-span-6" data-reveal>{t('stack.title')}</h2>
+			<p class="max-w-md text-fog-200 md:col-span-6 md:justify-self-end" data-reveal style="--d:120ms">{t('stack.intro')}</p>
+		</div>
+	</div>
+
+	<div class="marquee mt-14 overflow-hidden border-y border-ink-700 py-6" aria-hidden="true">
+		<div class="marquee-track flex w-max gap-12 whitespace-nowrap">
+			{
+				[...marquee, ...marquee].map((item) => (
+					<span class="display flex items-center gap-12 text-[clamp(1.75rem,3.5vw,3rem)] text-fog-500">
+						{item}
+						<span class="h-2 w-2 rounded-full bg-signal-400/70" />
+					</span>
+				))
+			}
+		</div>
+	</div>
+
+	<div class="mx-auto mt-14 grid max-w-[90rem] gap-x-8 gap-y-10 px-5 sm:grid-cols-2 md:px-10 lg:grid-cols-5">
+		{
+			stack.map((g, i) => (
+				<div data-reveal style={`--d:${i * 70}ms`}>
+					<h3 class="meta">{g.group[lang]}</h3>
+					<ul class="mt-4 space-y-2">
+						{g.items.map((item) => (
+							<li class="text-fog-200">{item}</li>
+						))}
+					</ul>
+				</div>
+			))
+		}
+	</div>
+</section>

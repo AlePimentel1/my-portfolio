@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from './home/Hero.astro';
+import Work from './home/Work.astro';
+import About from './home/About.astro';
+import Experience from './home/Experience.astro';
+import Contact from './home/Contact.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Layout>
+	<Hero lang={lang} />
+	<Work lang={lang} />
+	<About lang={lang} />
+	<Experience lang={lang} />
+	<Contact lang={lang} />
+</Layout>

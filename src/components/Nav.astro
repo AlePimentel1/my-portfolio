@@ -1,0 +1,67 @@
+---
+import Icon from './Icon.astro';
+import { type Lang, useTranslations, localizePath, alternatePath } from '../i18n/ui';
+import { person } from '../data/site';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const home = localizePath(lang, '/');
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const links = [
+	{ href: `${home}#work`, label: t('nav.work') },
+	{ href: `${home}#experience`, label: t('nav.experience') },
+	{ href: `${home}#about`, label: t('nav.about') },
+	{ href: `${home}#contact`, label: t('nav.contact') },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-40" data-nav>
+	<div class="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-5 py-4 md:px-10">
+		<a href={home} class="group flex items-center gap-3" aria-label={person.name}>
+			<span
+				class="grid h-9 w-9 place-items-center rounded-full bg-fog-50 font-display text-sm font-bold text-ink-950 transition-colors duration-300 group-hover:bg-signal-400"
+				aria-hidden="true">AP</span
+			>
+			<span class="hidden text-sm font-medium text-fog-50 sm:block">{person.name}</span>
+		</a>
+
+		<nav
+			aria-label="Main"
+			class="hidden items-center gap-1 rounded-full bg-ink-900/70 p-1 shadow-[inset_0_0_0_1px_rgba(242,244,243,0.08)] backdrop-blur-md md:flex"
+		>
+			{
+				links.map((l) => (
+					<a
+						href={l.href}
+						class="rounded-full px-4 py-2 text-sm text-fog-200 transition-colors duration-200 hover:bg-ink-700 hover:text-fog-50"
+					>
+						{l.label}
+					</a>
+				))
+			}
+		</nav>
+
+		<div class="flex items-center gap-2">
+			<a
+				href={alternatePath(Astro.url, other)}
+				hreflang={other}
+				lang={other}
+				class="meta rounded-full px-3 py-2 text-fog-200 transition-colors hover:text-signal-300"
+				aria-label={t('nav.switch')}
+				title={t('nav.switch')}
+			>
+				<span class={lang === 'en' ? 'text-fog-50' : ''}>EN</span>
+				<span class="text-fog-500">/</span>
+				<span class={lang === 'es' ? 'text-fog-50' : ''}>ES</span>
+			</a>
+			<a href={person.cv[lang]} download={`Alessandro-Pimentel-CV-${lang}.pdf`} class="btn-primary !px-4 !py-2.5">
+				<span class="hidden sm:inline">{t('nav.cv')}</span>
+				<span class="sm:hidden">CV</span>
+				<Icon name="download" size={16} />
+			</a>
+		</div>
+	</div>
+</header>

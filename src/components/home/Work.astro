@@ -1,0 +1,83 @@
+---
+import Icon from '../Icon.astro';
+import { type Lang, useTranslations, localizePath } from '../../i18n/ui';
+import { projects } from '../../data/projects';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+// Desktop collage: where each project's frame floats and how fast it drifts on scroll.
+const collage = [
+	{ pos: 'left-0 top-6 w-[34%] z-10', speed: 0.06, tilt: -2 },
+	{ pos: 'left-[8%] bottom-0 w-[22%]', speed: 0.2, tilt: 1 },
+	{ pos: 'right-[4%] top-0 w-[32%]', speed: 0.1, tilt: 2 },
+	{ pos: 'left-[30%] top-[38%] w-[30%] z-20', speed: 0.16, tilt: 1.5 },
+	{ pos: 'right-0 bottom-[6%] w-[24%] z-10', speed: 0.12, tilt: -1.5 },
+];
+---
+
+<section id="work" class="scroll-mt-20 px-5 py-24 md:px-10 md:py-32" aria-labelledby="work-title">
+	<div class="mx-auto max-w-[90rem]">
+		<div class="grid gap-6 md:grid-cols-12 md:items-end">
+			<h2 id="work-title" class="section-title md:col-span-7" data-reveal>{t('work.title')}</h2>
+			<p class="max-w-md text-fog-200 md:col-span-5 md:justify-self-end" data-reveal style="--d:120ms">{t('work.intro')}</p>
+		</div>
+
+		<div class="relative mt-28 hidden h-[34rem] md:block" aria-hidden="true">
+			{
+				projects.map((p, i) => (
+					<a
+						href={localizePath(lang, `/work/${p.slug}/`)}
+						tabindex="-1"
+						class:list={['collage-item frame absolute block', collage[i]?.pos]}
+						style={`--speed:${collage[i]?.speed ?? 0.1}; --tilt:${collage[i]?.tilt ?? 0}deg`}
+						data-drift
+						data-reveal
+					>
+						<img src={p.image} alt="" width="1440" height="720" loading="lazy" class="aspect-[2/1] w-full object-cover object-top" />
+					</a>
+				))
+			}
+		</div>
+
+		<ul class="mt-16 border-t border-ink-700" data-work-list>
+			{
+				projects.map((p, i) => (
+					<li class="border-b border-ink-700" data-reveal style={`--d:${i * 70}ms`}>
+						<a
+							href={localizePath(lang, `/work/${p.slug}/`)}
+							class="work-row group grid grid-cols-12 items-center gap-x-4 gap-y-3 py-7 md:py-9"
+							data-preview={p.image}
+						>
+							<span class="work-name display col-span-10 text-[clamp(2.2rem,5.4vw,4.75rem)] text-fog-50 md:col-span-5">
+								{p.name}
+							</span>
+							<span class="col-span-12 text-fog-200 md:col-span-3 md:text-[0.95rem]">{p.tagline[lang]}</span>
+							<span class="meta col-span-6 md:col-span-3 md:text-right">
+								{p.type[lang]}
+								<span class="block text-fog-500">{p.year}</span>
+							</span>
+							<span class="work-arrow col-span-6 justify-self-end text-fog-400 md:col-span-1">
+								<Icon name="arrow-up-right" size={28} />
+							</span>
+							<img
+								src={p.image}
+								alt=""
+								width="1440"
+								height="720"
+								loading="lazy"
+								class="frame col-span-12 mt-2 aspect-[2/1] w-full object-cover object-top md:hidden"
+							/>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
+	<div class="work-preview hidden md:block" aria-hidden="true" data-work-preview>
+		{projects.map((p) => <img src={p.image} alt="" loading="lazy" data-src={p.image} />)}
+	</div>
+</section>

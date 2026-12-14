@@ -1,12 +1,35 @@
-<footer class="p-4 text-gray-500 text-sm">
-    <span>
-        Designed and built with ❤️ by
-        <a
-            href="https://www.linkedin.com/in/alessandro-pimentel-535490211/"
-            target="_blank"
-            class="underline"
-        >
-            Alessandro Pimentel
-        </a>
-    </span>
+---
+import Icon from './Icon.astro';
+import { type Lang, useTranslations } from '../i18n/ui';
+import { person } from '../data/site';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="relative overflow-hidden px-5 pb-6 pt-24 md:px-10">
+	<div class="mx-auto max-w-[90rem]">
+		<div class="flex flex-col gap-6 border-t border-ink-700 pt-8 md:flex-row md:items-center md:justify-between">
+			<p class="text-sm text-fog-400">{t('footer.built')} © {year}</p>
+			<div class="flex items-center gap-5 text-sm">
+				<a class="link no-underline" href={`mailto:${person.email}`}>Email</a>
+				<a class="link no-underline" href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+				<a class="link no-underline" href={person.github} target="_blank" rel="noopener">GitHub</a>
+				<a class="btn-ghost !px-3 !py-2" href="#main" aria-label={t('footer.top')} title={t('footer.top')}>
+					<Icon name="arrow-up" size={16} />
+				</a>
+			</div>
+		</div>
+		<p
+			class="rise display mt-10 select-none whitespace-nowrap text-center text-[15.5vw] leading-[0.8] text-fog-500/40 md:text-[16.4vw]"
+			aria-hidden="true"
+			data-reveal-rise
+		>
+			Pimentel
+		</p>
+	</div>
 </footer>

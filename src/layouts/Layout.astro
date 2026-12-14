@@ -1,163 +1,112 @@
 ---
-import "@fontsource/montserrat";
-import "@fontsource/montserrat/500.css";
-import "@fontsource/montserrat/600.css";
-import "@fontsource/montserrat/700.css";
-// import Header from "../components/Header.astro";
-import { sections } from "../constants";
-import Footer from "../components/Footer.astro";
-import SocialItems from "../components/SocialItems.astro";
-import Header from "../components/Header";
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { getLangFromUrl, alternatePath, useTranslations } from '../i18n/ui';
+import { person } from '../data/site';
 
 interface Props {
-	title: string;
+	title?: string;
+	description?: string;
+	image?: string;
+	type?: 'website' | 'article';
+	/** Extra JSON-LD objects for this page. */
+	schema?: Record<string, unknown>[];
+	noindex?: boolean;
 }
 
-const { title } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const {
+	title = t('meta.title'),
+	description = t('meta.description'),
+	image = person.ogImage,
+	type = 'website',
+	schema = [],
+	noindex = false,
+} = Astro.props;
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, site).href;
+const enUrl = new URL(alternatePath(Astro.url, 'en'), site).href;
+const esUrl = new URL(alternatePath(Astro.url, 'es'), site).href;
+const imageUrl = new URL(image, site).href;
+const ogLocale = lang === 'es' ? 'es_UY' : 'en_US';
+
+const personSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	'@id': `${site.href}#person`,
+	name: person.name,
+	url: site.href,
+	image: new URL(person.photo, site).href,
+	email: `mailto:${person.email}`,
+	jobTitle: lang === 'es' ? 'Desarrollador full stack' : 'Full-stack developer',
+	address: { '@type': 'PostalAddress', addressLocality: person.locality, addressCountry: person.country },
+	sameAs: [person.linkedin, person.github, 'https://bescoutr.com/'],
+	knowsAbout: ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'MongoDB', 'AI automation'],
+	knowsLanguage: ['es', 'en'],
+};
+const jsonLd = [personSchema, ...schema];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta
-			name="description"
-			content="Hi, I'm Alessandro. I'm a Full-Stack Developer based in Uruguay."
-		/>
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.jpeg" />
-		<meta name="generator" content={Astro.generator} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content={person.name} />
+		{noindex && <meta name="robots" content="noindex" />}
+		<link rel="canonical" href={canonical} />
+		<link rel="alternate" hreflang="en" href={enUrl} />
+		<link rel="alternate" hreflang="es" href={esUrl} />
+		<link rel="alternate" hreflang="x-default" href={enUrl} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<meta name="theme-color" content="#050607" />
+
+		<meta property="og:type" content={type} />
+		<meta property="og:site_name" content={person.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={title} />
+		<meta property="og:locale" content={ogLocale} />
+		<meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_UY'} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
+
+		<link rel="preload" as="image" href={person.photo} fetchpriority="high" />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		<script is:inline>
+			document.documentElement.classList.add('js');
+		</script>
 	</head>
-	<body class="relative">
-		<span
-			style={{
-				position: "fixed",
-				top: "-30%",
-				left: "-20%",
-				width: "700px",
-				height: "700px",
-				borderRadius: "50%",
-				background:
-					"radial-gradient(circle, rgba(70, 6, 49, 0.7) 20%, rgba(216, 134, 196,0.7) 70%)",
-				boxShadow: "0 0 70px 70px rgba(216, 134, 196,0.7)",
-				zIndex: -1,
-				pointerEvents: "none",
-				filter: "blur(150px)",
-			}}></span>
-		<span
-			style={{
-				position: "fixed",
-				bottom: "-30%",
-				right: "-20%",
-				width: "700px",
-				height: "700px",
-				borderRadius: "50%",
-				background:
-					"radial-gradient(circle, rgba(25, 139, 164, 0.7) 20%, rgba(25, 139, 164,0.7) 70%)",
-				boxShadow: "0 0 70px 70px rgba(25, 139, 164,0.7)",
-				zIndex: -1,
-				pointerEvents: "none",
-				filter: "blur(150px)",
-			}}></span>
-		<Header sections={sections} client:only="react" />
-		<SocialItems />
-		<slot />
-		<Footer />
+	<body>
+		<div class="stage-light" aria-hidden="true"></div>
+		<a
+			href="#main"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-signal-400 focus:px-4 focus:py-2 focus:text-ink-950"
+			>{t('nav.skip')}</a
+		>
+		<Nav lang={lang} />
+		<main id="main">
+			<slot />
+		</main>
+		<Footer lang={lang} />
+		<script>
+			import '../scripts/motion';
+		</script>
 	</body>
 </html>
-<style is:global>
-	:root {
-		color-scheme: inherit;
-		background-color: #090c1a;
-	}
-	html {
-		font-family: "Montserrat", system-ui, sans-serif;
-		scroll-behavior: smooth;
-	}
-	body {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-direction: column;
-		min-height: 100vh;
-	}
-	body::after {
-		content: "";
-		position: absolute;
-		top: 0;
-		bottom: 0;
-		left: 0;
-		right: 0;
-		width: 100%;
-		height: 100%;
-		background-image: url("assets/textures/noise.webp");
-		pointer-events: none;
-		user-select: none;
-	}
-	.project {
-		position: relative;
-		overflow: visible;
-	}
-
-	.project:hover::before {
-		content: "";
-		position: absolute;
-		width: 10px;
-		height: 10px;
-		border-radius: 50%;
-		background: #fc7e44;
-		box-shadow:
-			0px 0px 10px 3px #f76927aa,
-			0px 0px 25px 6px #f7692788,
-			0px 0px 40px 10px #f7692733;
-		top: 0;
-		left: 0;
-		animation: bord 5s linear infinite;
-	}
-	.tooltip {
-		position: relative;
-		display: inline-block;
-	}
-	.tooltip .tooltiptext {
-		visibility: hidden;
-		width: 120px;
-		color: #fff;
-		text-align: center;
-		border-radius: 6px;
-		padding: 5px 0;
-		position: absolute;
-		z-index: 1;
-		bottom: 100%;
-		left: 50%;
-		margin-left: -60px;
-	}
-	.tooltip:hover .tooltiptext {
-		visibility: visible;
-	}
-
-	@keyframes bord {
-		0% {
-			top: 0;
-			left: 0;
-			transform: translate(-50%, -50%);
-		}
-		25% {
-			top: 0;
-			left: 100%;
-		}
-		50% {
-			top: 100%;
-			left: 100%;
-		}
-		75% {
-			top: 100%;
-			left: 0;
-		}
-		100% {
-			top: 0;
-			left: 0;
-			transform: translate(-50%, -50%);
-		}
-	}
-</style>

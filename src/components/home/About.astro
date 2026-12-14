@@ -1,0 +1,39 @@
+---
+import { type Lang, useTranslations } from '../../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const lead = t('about.lead').split(' ');
+const principles = [1, 2, 3, 4] as const;
+---
+
+<section id="about" class="scroll-mt-20 px-5 py-24 md:px-10 md:py-32" aria-labelledby="about-title">
+	<div class="mx-auto max-w-[90rem]">
+		<h2 id="about-title" class="sr-only">{t('about.title')}</h2>
+		<p class="lit-text max-w-[62rem] font-display text-[clamp(1.9rem,4.2vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em]" data-lit>
+			{lead.map((w) => <span class="lit-word">{w} </span>)}
+		</p>
+
+		<div class="mt-16 grid gap-8 md:mt-24 md:grid-cols-12">
+			<p class="text-[1.05rem] leading-relaxed text-fog-200 md:col-span-5 md:col-start-6" data-reveal>{t('about.p1')}</p>
+			<p class="text-[1.05rem] leading-relaxed text-fog-200 md:col-span-5 md:col-start-6" data-reveal style="--d:100ms">{t('about.p2')}</p>
+		</div>
+
+		<div class="mt-28 grid gap-10 md:grid-cols-12">
+			<h3 class="display text-[clamp(2rem,4vw,3.25rem)] text-fog-50 md:col-span-4" data-reveal>{t('principles.title')}</h3>
+			<ol class="grid gap-x-10 md:col-span-8 md:grid-cols-2">
+				{
+					principles.map((n, i) => (
+						<li class="border-t border-ink-700 py-6" data-reveal style={`--d:${i * 90}ms`}>
+							<h4 class="font-display text-xl font-semibold tracking-[-0.02em] text-fog-50">{t(`principles.${n}.t`)}</h4>
+							<p class="mt-2 leading-relaxed text-fog-400">{t(`principles.${n}.d`)}</p>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</div>
+</section>
