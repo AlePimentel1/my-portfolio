@@ -346,8 +346,8 @@ export const projects: Project[] = [
 			es: 'Creador y desarrollador',
 		},
 		tagline: {
-			en: 'A multi-tenant CRM with WhatsApp, email and AI built in. Used today by Agro en Punta.',
-			es: 'Un CRM multi-tenant con WhatsApp, email e IA integrados. Hoy lo usa Agro en Punta.',
+			en: 'A multi-tenant CRM with WhatsApp, email, AI contact enrichment and semantic search. Used today by Agro en Punta.',
+			es: 'Un CRM multi-tenant con WhatsApp, email, enriquecimiento de contactos con IA y búsqueda semántica. Hoy lo usa Agro en Punta.',
 		},
 		summary: {
 			en: 'Cameltrace started in 2024 as a personal project: a CRM that keeps contacts, companies, deals, tasks, calendar, email and WhatsApp conversations in one place. Today it runs in production for Agro en Punta.',

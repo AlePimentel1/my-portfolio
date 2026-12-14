@@ -81,8 +81,8 @@ export const cvExperience: CvRole[] = [
 		period: { en: '2024 — Present', es: '2024 — Actualidad' },
 		bullets: [
 			{
-				en: 'Cameltrace (cameltrace.app): created a multi-tenant CRM with WhatsApp, email and AI built in; in production for Agro en Punta. Next.js 15, MongoDB, Node.js and Docker on a VPS with CI/CD.',
-				es: 'Cameltrace (cameltrace.app): creé un CRM multi-tenant con WhatsApp, email e IA integrados; en producción para Agro en Punta. Next.js 15, MongoDB, Node.js y Docker en un VPS con CI/CD.',
+				en: 'Cameltrace (cameltrace.app): created a multi-tenant CRM with WhatsApp, email, AI contact enrichment and semantic search; in production for Agro en Punta. Next.js 15, MongoDB, Node.js and Docker on a VPS with CI/CD.',
+				es: 'Cameltrace (cameltrace.app): creé un CRM multi-tenant con WhatsApp, email, enriquecimiento de contactos con IA y búsqueda semántica; en producción para Agro en Punta. Next.js 15, MongoDB, Node.js y Docker en un VPS con CI/CD.',
 			},
 			{
 				en: 'Pooldior (pooldior.uy): designed and built the website of a fiberglass pool maker in Astro, with a model catalog and quotes through WhatsApp.',
